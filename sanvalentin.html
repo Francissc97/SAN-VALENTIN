@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Fondo rosa suave */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Evita barras de desplazamiento cuando el botón se mueve */
+            flex-direction: column;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container {
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            max-width: 200px;
+            border-radius: 10px;
+        }
+
+        .btn-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        button {
+            font-size: 1.5rem;
+            padding: 10px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        #btnSi {
+            background-color: #d81b60;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            background-color: #ad1457;
+        }
+
+        #btnNo {
+            background-color: #ffffff;
+            color: #d81b60;
+            border: 2px solid #d81b60;
+            position: absolute; /* Importante para poder moverlo libremente */
+        }
+        
+        /* Mensaje final oculto */
+        #mensajeFinal {
+            display: none;
+            color: #d81b60;
+            font-size: 2rem;
+            font-weight: bold;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="contenidoPrincipal">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6cW54eXl6eW94eXl6eW94eXl6eW94eXl6eW94eXl6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <h1>¿Quieres ser mi San Valentín?</h1>
+
+        <div class="btn-container">
+            <button id="btnSi" onclick="aceptar()">¡Sí!</button>
+            <button id="btnNo" onmouseover="moverBoton()" onclick="moverBoton()">No</button>
+        </div>
+    </div>
+
+    <div id="mensajeFinal">
+        ❤️ ¡Sabía que dirías que sí! ❤️<br>
+        <span style="font-size: 1.2rem; color: #ad1457;">(No tenías otra opción jeje)</span>
+        <br>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDJqYnZlY2J6eXl6eW94eXl6eW94eXl6eW94eXl6eW94eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Celebration" style="max-width: 250px; margin-top: 20px;">
+    </div>
+
+    <script>
+        function moverBoton() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            const btnNo = document.getElementById('btnNo');
+
+            // Calcular nueva posición aleatoria
+            // Restamos el tamaño del botón para que no se salga de la pantalla
+            const newWidth = Math.random() * (width - btnNo.offsetWidth);
+            const newHeight = Math.random() * (height - btnNo.offsetHeight);
+
+            // Aplicar las nuevas coordenadas
+            btnNo.style.position = "fixed"; // Cambiamos a fixed para moverlo por toda la ventana
+            btnNo.style.left = newWidth + "px";
+            btnNo.style.top = newHeight + "px";
+        }
+
+        function aceptar() {
+            // Ocultar la pregunta y los botones
+            document.getElementById('contenidoPrincipal').style.display = 'none';
+            // Mostrar el mensaje final
+            document.getElementById('mensajeFinal').style.display = 'block';
+            
+            // Efecto opcional: lanzar confeti si quisieras agregar una librería externa
+        }
+    </script>
+
+</body>
+</html>
