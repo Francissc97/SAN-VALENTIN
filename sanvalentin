@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¿Quieres ser mi San Valentín?</title>
+    <title>Para Nataly ❤️</title>
     <style>
         body {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background-color: #fce4ec; /* Fondo rosa suave */
+            background-color: #fce4ec;
             font-family: 'Arial', sans-serif;
             margin: 0;
-            overflow: hidden; /* Evita barras de desplazamiento cuando el botón se mueve */
+            overflow: hidden;
             flex-direction: column;
             text-align: center;
         }
@@ -22,6 +22,7 @@
             color: #d81b60;
             font-size: 2.5rem;
             margin-bottom: 20px;
+            padding: 0 20px;
         }
 
         .gif-container {
@@ -30,7 +31,8 @@
 
         .gif-container img {
             max-width: 200px;
-            border-radius: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         .btn-container {
@@ -40,12 +42,12 @@
 
         button {
             font-size: 1.5rem;
-            padding: 10px 30px;
+            padding: 12px 35px;
             margin: 10px;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s;
             font-weight: bold;
         }
 
@@ -58,22 +60,23 @@
         #btnSi:hover {
             transform: scale(1.1);
             background-color: #ad1457;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.2);
         }
 
         #btnNo {
             background-color: #ffffff;
             color: #d81b60;
             border: 2px solid #d81b60;
-            position: absolute; /* Importante para poder moverlo libremente */
+            position: absolute; 
         }
         
-        /* Mensaje final oculto */
         #mensajeFinal {
             display: none;
             color: #d81b60;
             font-size: 2rem;
             font-weight: bold;
-            animation: popIn 0.5s ease-out;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 20px;
         }
 
         @keyframes popIn {
@@ -87,52 +90,48 @@
 
     <div id="contenidoPrincipal">
         <div class="gif-container">
-            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6cW54eXl6eW94eXl6eW94eXl6eW94eXl6eW94eXl6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6cW54eXl6eW94eXl6eW94eXl6eW94eXl6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
         </div>
 
-        <h1>¿Quieres ser mi San Valentín?</h1>
+        <h1>Nataly, ¿quieres ser mi San Valentín?</h1>
 
         <div class="btn-container">
-            <button id="btnSi" onclick="aceptar()">¡Sí!</button>
+            <button id="btnSi" onclick="aceptar()">¡Sí, claro!</button>
             <button id="btnNo" onmouseover="moverBoton()" onclick="moverBoton()">No</button>
         </div>
     </div>
 
     <div id="mensajeFinal">
-        ❤️ ¡Sabía que dirías que sí! ❤️<br>
-        <span style="font-size: 1.2rem; color: #ad1457;">(No tenías otra opción jeje)</span>
+        ❤️ ¡Sabía que dirías que sí, Nataly! ❤️<br>
+        <span style="font-size: 1.2rem; color: #ad1457; display:block; margin-top:10px;">(Eres la mejor novia del mundo)</span>
         <br>
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDJqYnZlY2J6eXl6eW94eXl6eW94eXl6eW94eXl6eW94eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Celebration" style="max-width: 250px; margin-top: 20px;">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDJqYnZlY2J6eXl6eW94eXl6eW94eXl6eW94eXl6eW94eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Celebration" style="max-width: 250px; margin-top: 20px; border-radius: 15px;">
     </div>
 
     <script>
         function moverBoton() {
             const width = window.innerWidth;
             const height = window.innerHeight;
-
             const btnNo = document.getElementById('btnNo');
 
-            // Calcular nueva posición aleatoria
-            // Restamos el tamaño del botón para que no se salga de la pantalla
-            const newWidth = Math.random() * (width - btnNo.offsetWidth);
-            const newHeight = Math.random() * (height - btnNo.offsetHeight);
+            // Aseguramos que el botón no se salga de los márgenes visibles (padding de 50px)
+            const newWidth = Math.random() * (width - btnNo.offsetWidth - 100) + 50;
+            const newHeight = Math.random() * (height - btnNo.offsetHeight - 100) + 50;
 
-            // Aplicar las nuevas coordenadas
-            btnNo.style.position = "fixed"; // Cambiamos a fixed para moverlo por toda la ventana
+            btnNo.style.position = "fixed";
             btnNo.style.left = newWidth + "px";
             btnNo.style.top = newHeight + "px";
         }
 
         function aceptar() {
-            // Ocultar la pregunta y los botones
             document.getElementById('contenidoPrincipal').style.display = 'none';
-            // Mostrar el mensaje final
             document.getElementById('mensajeFinal').style.display = 'block';
-            
-            // Efecto opcional: lanzar confeti si quisieras agregar una librería externa
         }
     </script>
 
 </body>
+</html>
+</body>
 
 </html>
+
